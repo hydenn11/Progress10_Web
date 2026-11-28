@@ -1,0 +1,31 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Job {
+  id            Int      @id @default(autoincrement())
+  title         String
+  company       String
+  logo          String?  @default("/assets/logo.png")
+  location      String
+  categoryKey   String
+  categoryLabel String?
+  type          String   @default("Full-time")
+  salary        String
+  description   String?  @db.Text
+  applicants    String?  @default("0 Pelamar")
+  deadline      String?
+  isClosed      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("jobs")
+}
