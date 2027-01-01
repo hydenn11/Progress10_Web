@@ -128,4 +128,56 @@ export class JobsService {
       },
     };
   }
+  
+  async filterJobs(filters: {
+    search?: string;
+    company?: string;
+    categoryKey?: string;
+    type?: string;
+    location?: string;
+    isClosed?: boolean;
+  }) {
+    const where: any = {};
+
+    if (filters.search) {
+      where.OR = [
+        { title: { contains: filters.search, mode: 'insensitive' } },
+        { company: { contains: filters.search, mode: 'insensitive' } },
+        { location: { contains: filters.search, mode: 'insensitive' } },
+      ];
+    }
+
+    if (filters.company) {
+      where.company = { contains: filters.company, mode: 'insensitive' };
+    }
+
+    if (filters.categoryKey) {
+      where.categoryKey = { equals: filters.categoryKey, mode: 'insensitive' };
+    }
+
+    if (filters.type) {
+      where.type = { equals: filters.type, mode: 'insensitive' };
+    }
+
+    if (filters.location) {
+      where.location = { contains: filters.location, mode: 'insensitive' };
+    }
+
+    if (typeof filters.isClosed === 'boolean') {
+      where.isClosed = filters.isClosed;
+    }
+
+    const jobs = await this.prisma.job.findMany({
+      where,
+      orderBy: { id: 'asc' },
+    });
+
+    return {
+      statusCode: 200,
+      message: 'Berhasil memfilter daftar lowongan',
+      total: jobs.length,
+      appliedFilters: where,
+      data: jobs,
+    };
+  }
 }

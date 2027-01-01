@@ -31,6 +31,28 @@ export class JobsController {
     return this.jobsService.findAll(search, categoryKey, type);
   }
 
+  @Get('filter')
+  filter(
+    @Query('search') search?: string,
+    @Query('company') company?: string,
+    @Query('categoryKey') categoryKey?: string,
+    @Query('type') type?: string,
+    @Query('location') location?: string,
+    @Query('isClosed') isClosed?: string,
+  ) {
+    const parsedIsClosed =
+      isClosed === 'true' ? true : isClosed === 'false' ? false : undefined;
+
+    return this.jobsService.filterJobs({
+      search,
+      company,
+      categoryKey,
+      type,
+      location,
+      isClosed: parsedIsClosed,
+    });
+  }
+  
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.jobsService.findOne(id);
