@@ -3,6 +3,8 @@
 **Identitas Mahasiswa:**
 - **Nama:** Luthfi Rezkiansyah Ramadhani
 - **NIM:** 103022300147
+- **Nama:** Arvin taoran anthaqi
+- **NIM:** 1302220100
 - **Mata Kuliah:** Pemrograman Web (Webpro)
 - **Tema Proyek:** AYOKERJA! (Portal Rekrutmen dan Lowongan Kerja)
 
